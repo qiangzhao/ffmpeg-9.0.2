@@ -183,6 +183,39 @@ global:
 	av_vdpau_get_surface_parameters;
 } LIBAVCODEC_63;
 
+LIBAVCODEC_63.4 {
+global:
+	av_bsf_graph_alloc;
+	av_bsf_graph_alloc_filter;
+	av_bsf_graph_config;
+	av_bsf_graph_create_filter;
+	av_bsf_graph_free;
+	av_bsf_graph_get_filter;
+	av_bsf_graph_source_needs_input;
+	av_bsf_init_dict;
+	av_bsf_init_str;
+	av_bsf_link;
+	av_bsf_pad_get_codec_ids;
+	av_bsf_pad_get_name;
+	av_bsf_sink_get_packet;
+	av_bsf_sink_get_parameters;
+	av_bsf_sink_get_time_base;
+	av_bsf_source_add_packet;
+	av_bsf_source_close;
+	av_bsf_source_get_status;
+	av_bsf_source_parameters_set;
+} LIBAVCODEC_63;
+
+LIBAVCODEC_63.8 {
+global:
+	avcodec_encode_reconfigure;
+} LIBAVCODEC_63.4;
+
+LIBAVCODEC_63.14 {
+global:
+	avpriv_mpegaudio_decode_header2;
+} LIBAVCODEC_63.8;
+
 LIBAVCODEC_UNTRACKED {
 global:
 	av_*;

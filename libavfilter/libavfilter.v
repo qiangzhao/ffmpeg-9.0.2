@@ -69,6 +69,11 @@ global:
 	avfilter_version;
 };
 
+LIBAVFILTER_12.5 {
+global:
+	av_buffersink_get_chroma_location;
+} LIBAVFILTER_12;
+
 LIBAVFILTER_UNTRACKED {
 global:
 	avfilter_*;

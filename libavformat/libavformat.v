@@ -159,6 +159,16 @@ global:
 	avpriv_update_cur_dts;
 };
 
+LIBAVFORMAT_63.10 {
+global:
+	avformat_stream_group_add_stream_group;
+} LIBAVFORMAT_63;
+
+LIBAVFORMAT_63.11 {
+global:
+	avio_open_dir2;
+} LIBAVFORMAT_63.10;
+
 LIBAVFORMAT_UNTRACKED {
 global:
 	av_*;

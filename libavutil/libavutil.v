@@ -642,6 +642,48 @@ global:
 	av_vk_get_optional_instance_extensions;
 } LIBAVUTIL_61;
 
+LIBAVUTIL_61.3 {
+global:
+	av_downmix_matrix_alloc;
+	av_downmix_matrix_coeff;
+} LIBAVUTIL_61;
+
+LIBAVUTIL_61.6 {
+global:
+	avpriv_slicethread_create2;
+	avpriv_slicethread_execute2;
+} LIBAVUTIL_61.3;
+
+LIBAVUTIL_61.8 {
+global:
+	av_file_map_shared;
+	av_file_unmap_shared;
+} LIBAVUTIL_61.6;
+
+LIBAVUTIL_61.10 {
+global:
+	av_gain_map_channels_identical;
+	av_gain_map_params_alloc;
+	av_gain_map_params_create_side_data;
+	av_gain_map_params_validate;
+} LIBAVUTIL_61.8;
+
+LIBAVUTIL_61.14 {
+global:
+	av_gain_map_params_from_iso21496;
+	av_gain_map_params_to_iso21496;
+} LIBAVUTIL_61.10;
+
+LIBAVUTIL_61.15 {
+global:
+	av_encryption_init_info_append_side_data;
+} LIBAVUTIL_61.14;
+
+LIBAVUTIL_61.16 {
+global:
+	av_hwframe_get_transfer_buffer;
+} LIBAVUTIL_61.15;
+
 LIBAVUTIL_UNTRACKED {
 global:
 	av_*;

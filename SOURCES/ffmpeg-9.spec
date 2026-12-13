@@ -99,7 +99,7 @@
 %define _upper_reject 10
 
 Name:           ffmpeg-9
-Version:        9.0.2
+Version:        9.1
 Release:        0
 Summary:        Set of libraries for working with various multimedia formats
 License:        GPL-3.0-or-later
@@ -115,14 +115,12 @@ Source6:        ffmpeg-dlopen-headers.tar.xz
 Source92:       ffmpeg_get_dlopen_headers.sh
 Source98:       http://ffmpeg.org/ffmpeg-devel.asc#/ffmpeg-9.keyring
 Source99:       baselibs.conf
-Patch1:         ffmpeg-arm6l.diff
 Patch2:         ffmpeg-new-coder-errors.diff
 Patch3:         ffmpeg-codec-choice.diff
 Patch4:         ffmpeg-4.2-dlopen-fdk_aac.patch
 Patch5:         work-around-abi-break.patch
 Patch10:        ffmpeg-chromium.patch
 Patch15:        11013-avcodec-decode-clean-up-if-get_hw_frames_parameters-.patch
-Patch16:        0001-avcodec-liboapvenc-fix-build-with-openapv-1.1.patch
 BuildRequires:  c++_compiler
 BuildRequires:  ladspa-devel
 BuildRequires:  libgsm-devel
@@ -805,7 +803,7 @@ done
 #
 #!BcntSyncTag:  ffmpeg-9
 Name:           ffmpeg-9-mini
-Version:        9.0.2
+Version:        9.1
 Release:        0
 Summary:        Set of libraries for working with various multimedia formats
 License:        GPL-3.0-or-later
@@ -815,13 +813,11 @@ Source:         https://www.ffmpeg.org/releases/%_name-%version.tar.xz
 Source2:        https://www.ffmpeg.org/releases/%_name-%version.tar.xz.asc
 Source3:        ffmpeg-9-rpmlintrc
 Source98:       http://ffmpeg.org/ffmpeg-devel.asc#/ffmpeg-9.keyring
-Patch1:         ffmpeg-arm6l.diff
 Patch3:         ffmpeg-codec-choice.diff
 Patch4:         ffmpeg-4.2-dlopen-fdk_aac.patch
 Patch5:         work-around-abi-break.patch
 Patch10:        ffmpeg-chromium.patch
 Patch15:        11013-avcodec-decode-clean-up-if-get_hw_frames_parameters-.patch
-Patch16:        0001-avcodec-liboapvenc-fix-build-with-openapv-1.1.patch
 BuildRequires:  c_compiler
 Requires:       this-is-only-for-build-envs
 
@@ -927,6 +923,19 @@ rm -Rf "$b/%_datadir/ffmpeg/examples"
 %endif
 
 %changelog
+* Fri Nov 20 2026 Jan Engelhardt <jengelh@inai.de>
+- Update to release 9.1
+  * Added shader-based GPU encoding for the royalty-free Advanced
+    Professional Video (APV) codec
+  * Introduces the vf_fruc_vulkan filter for hardware-accelerated
+    Frame Rate Up-Conversion (frame interpolation) on supported
+    NVIDIA GPUs.
+  * Overhauled native AAC encoder. Improves bitrate control and bit
+    allocation while resolving Perceptual Noise Substitution (PNS)
+    stereo-imaging and Temporal Noise Shaping artifacts.
+  * xHE-AAC encoding on select build configurations.
+- Delete ffmpeg-arm6l.diff (obsolete),
+  0001-avcodec-liboapvenc-fix-build-with-openapv-1.1.patch (merged)
 * Mon Oct 12 2026 Bjørn Lie <bjorn.lie@gmail.com>
 - Enable RealAudio Lossless, RealVideo 3.0 and 4.0 decoders.
 * Fri Oct  9 2026 Bjørn Lie <bjorn.lie@gmail.com>
@@ -987,6 +996,15 @@ rm -Rf "$b/%_datadir/ffmpeg/examples"
     (CVE-2026-75147, bsc#1276413)
   * avcodec/tdsc: remove double stride adjustment
     (CVE-2026-18393, bsc#1277377)
+- CVE-2026-96611: avformat/mov: reject out of range ispe dimensions, avoid
+  overflow summing HEIF tile dimensions
+  (bsc#1282608)
+- CVE-2026-52295: avformat: Fix various extradata padding issues
+  (bsc#1278274)
+- CVE-2026-52297: avformat: Fix various extradata padding issues
+  (bsc#1280753)
+- CVE-2026-52296: avcodec/wmaenc: Fix missing padding in extradata
+  (bsc#1280752)
 * Wed Aug  5 2026 Jan Engelhardt <jengelh@inai.de>
 - Derive from ffmpeg-8.spec
 - Update to release 9.0
@@ -1001,19 +1019,21 @@ rm -Rf "$b/%_datadir/ffmpeg/examples"
     (CVE-2026-58049, bsc#1269550)
   * avformat/spdifenc: bound DTS core_size against the packet size in the HD path.
     (CVE-2026-64833, bsc#1272755)
-  * avformat/rtpdec_asf: reject ASF objects smaller than their header
+  * avformat/rtpdec_asf: reject ASF objects smaller than their header.
     (CVE-2026-64834, bsc#1272757)
   * avcodec/tdsc: unref the reference frame before reallocating on size change.
     (CVE-2026-65703, bsc#Bug 1272759)
-  * avformat/ty: don't let the Series2 AC3 trim underflow the packet size
+  * avformat/ty: don't let the Series2 AC3 trim underflow the packet size.
     (CVE-2026-65704, bsc# 1272760)
-  * avfilter/vf_floodfill: remove unneeded variables
+  * avfilter/vf_floodfill: remove unneeded variables.
     (CVE-2026-65705,  bsc#1272761)
   * avfilter/vf_swaprect: size the temp row buffer for the widest plane.
     (CVE-2026-65706, bsc#1272762)
+  * avfilter/vf_hqdn3d: reject unsupported frame parameter changes.
+    (CVE-2026-66036, bsc#1272763)
   * avfilter/vf_hqdn3d: support dynamic frame sizes.
     (CVE-2026-66036, bsc#1272763)
-  * avformat/iamf_parse: check count_label against the available bytes
+  * avformat/iamf_parse: check count_label against the available bytes.
     (CVE-2026-66037, bsc#1272764)
 * Tue Jul 21 2026 Jan Engelhardt <jengelh@inai.de>
 - Rename the ffmpeg-8 BRPM to ffmpeg. [boo#1271606]
@@ -1055,6 +1075,26 @@ rm -Rf "$b/%_datadir/ffmpeg/examples"
 * Mon Mar 16 2026 Jan Engelhardt <jengelh@inai.de>
 - Update to release 8.1
   * EXIF metadata parsing support
+- CVE-2026-38349: swscale/output: Fix integer overflow in alpha in
+  yuv2rgba64_1_c_template().
+  (bsc#1277369)
+- CVE-2026-38348: swscale/utils: Check *Inc.
+  (bsc#1277368)
+- CVE-2026-38346: swscale/output: Fixes integer overflow in yuv2planeX_8_c.
+  (bsc#1277375)
+- CVE-2026-38344: swscale/utils: initialize chroma when luma switched to
+  cascade.
+  (bsc#1277309)
+- CVE-2026-90815: avfilter/vf_convolution: Handle corner cases with small
+  frames.
+  (bsc#1280754)
+- CVE-2026-90815: avfilter/vf_convolution: Use avpriv_mirror.
+  (bsc#1280754)
+- CVE-2026-38345: libswscale/utils: prevent division by zero for chroma
+  width 8.
+  (bsc#1277376)
+- CVE-2026-90816: avformat: remove HLS protocol.
+  (bsc#1280755)
 * Tue Jan 27 2026 Jan Engelhardt <jengelh@inai.de>
 - Enable harfbuzz-based plugins [boo#1256873]
 * Tue Jan 20 2026 Jan Engelhardt <jengelh@inai.de>
@@ -1093,3 +1133,12 @@ rm -Rf "$b/%_datadir/ffmpeg/examples"
     (CVE-2025-9951, bsc#1249393)
   * aacenc_tns: clamp filter direction energy measurement
     (CVE-2025-1594, bsc#1237561)
+- CVE-2026-38350: swscale/output: Fix all bilinear integer overflows.
+  (bsc#1277370)
+- CVE-2026-38347: swscale/alphablend: don't overread alpha plane on subsampled
+  odd size.
+  (bsc#1277373)
+- CVE-2023-6602: avformat/hls: Be more picky on extensions.
+  (bsc#1220546)
+- CVE-2023-6604: avformat/hls: Be more picky on extensions.
+  (bsc#1220549)
